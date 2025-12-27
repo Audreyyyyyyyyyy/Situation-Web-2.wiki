@@ -23,17 +23,19 @@ On se place dans le répertoire contenant les fichiers de configuration d’Apac
 On affiche les fichiers et dossiers présents pour vérifier la structure de configuration d’Apache. => ls
 Un script de configuration corrective est lancé pour réparer ou modifier automatiquement certains réglages d’Apache. => ./repair-config.sh
 Suite à l'exécution du script, on recheck le contenu du dossier pour voir les nouveaux changements. => ls
-Une fois la configuration vérifiée et corrigée, Apache est démarré afin de rendre les virtual hosts accessibles. =>  apache2ctl start
+Une fois la configuration vérifiée et corrigée, Apache est démarré afin de rendre les virtuals hosts accessibles. =>  apache2ctl start
 <img width="1241" height="786" alt="Capture d’écran 2025-12-15 140459" src="https://github.com/user-attachments/assets/83a87e93-f684-4f29-8e5e-507261c1981d" />
 
 
 
-Via le directeur, ou l'atelier j'ai tenté de me connecté à http://www.woodytoys.lab avec: "links  http://www.woodytoys.lab ". Le message bienvenue apparait, illustrer dans la photo ci-dessous.
+Via le directeur, ou l'atelier j'ai tenté de me connecté à http://blog.woodytoys.lab avec: "links  http://www.woodytoys.lab ". Le message bienvenue apparait, illustrer dans la photo ci-dessous.
 <img width="835" height="590" alt="image" src="https://github.com/user-attachments/assets/f39f43a2-0e21-4134-96f4-1bad0a4e5f7d" />
 
 
-Ici , j'ai tenté de me connecté à blog.woodytoys.lab avec: "links http://blog.woodytoys.lab". En haut, à droite est marqué 404 Not Found ; qui signifie qu'il y a un problème dans le chemin ou la configuration.
+Ici , j'ai tenté de me connecté à www.woodytoys.lab avec: "links http://www.woodytoys.lab". En haut, à droite est marqué 404 Not Found ; qui signifie qu'il y a un problème dans le chemin ou la configuration.
 <img width="829" height="592" alt="image" src="https://github.com/user-attachments/assets/2c7497c0-181d-4850-9d55-01f7f2118b89" />
+
+Pourtant quand je me connecte avec "http://www.woodytoys.lab/index.html", ça fonctionne.
 
 Ensuite j'ouvre Wireshark à partir du directeur et je lance une capture. Je tente de faire un ping vers www.woodytoys.lab et je constate que tout marche bien, mais vers blog.woodytoys.lab le ping échoue.
 
@@ -41,46 +43,33 @@ Ensuite j'ouvre Wireshark à partir du directeur et je lance une capture. Je ten
 
 
  
-Après la description du bug vient la phase d'enquête. Vous devez récolter un maximum d'indices pour faire la lumière sur le problème rencontré. Pour cela, à vous d'utiliser les bons outils !
+Voici un résumé des indices technique du problème:
+L’accès à http://www.woodytoys.lab retourne une erreur 404 Not Found. L’accès à http://www.woodytoys.lab/index.html fonctionne correctement. Le serveur Apache est actif. Le DNS et le réseau fonctionnent normalement. Le blog n’est pas affecté. en conclusion, ces éléments montrent donc que : le serveur fonctionne, le fichier existe, Apache cherche un mauvais fichier par défaut. Lors de l’analyse du contenu du répertoire du site : "/var/www/html/www" puis ls ,Un seul fichier est présent : index.html. Il n’existe aucun fichier home.html dans ce répertoire.
 
-Dans ce rapport, pour chaque outil utilisé :
+Outils utilisés :
+### Wireshark 
+### Ping
+### Netstat
+### netstat -nltpu (pour voir quel port était utiliser par apache(80))
+### nslookup
 
-Nommez-le
-Indiquez sur quelle machine (ou lien) vous l'utilisez, et avec quels paramètres
-Indiquez quel serait le résultat que vous obtiendriez en situation normale (= output attendu)
-Donnez l'output obtenu (screenshot ou output textuel selon les circonstances)
-Indiquez ce que vous déduisez de cet output (comparaison output attendu/output obtenu + analyse)
-Liste des outils :
-Dans le cadre de ce cours, vous devez autant que possible utiliser systématiquement :
+<img width="1089" height="736" alt="Capture d’écran 2025-12-15 144057" src="https://github.com/user-attachments/assets/2c026dd4-f6ff-4eba-a2a2-e630057b1ac8" />
+<img width="833" height="242" alt="image" src="https://github.com/user-attachments/assets/bdfb745f-51dc-42ad-aae1-98f7f11866dd" />
 
-Wireshark,
-netstat,
-les logs du/des services concernés
-Selon les cas, vous pourriez aussi utiliser :
 
-ping,
-traceroute,
-ip a,
-dig/nslookup,
-affichage de fichiers systèmes,
-nmap, ...
-Note : Au stade actuel, vous ne devez toujours pas aller examiner les fichiers de configuration. Ce sont vos déductions qui vous indiqueront où regarder dans les configs.
 
 ## 3. Identification et description du problème
-Sur base de vos indices, vous devriez à présent arriver à comprendre le problème.
 
-Décrivez et expliquez, sur base d'une synthèse des indices récoltés et des conclusions que vous en avez tiré, une hypothèse expliquant le bug observé. Il doit y avoir un lien clair entre les indices et l'hypothèse.
-Exemple fictif et non technique :
+Dans le fichier de configuration du virtual host : /etc/apache2/sites-available/www-woodytoys.lab.conf. La configuration; DirectoryIndex home.html Apache tente de charger home.html lors de l’accès à la racine du site. Or, ce fichier n’existe pas, ce qui provoque l’erreur 404. Quand l’URL précise index.html, Apache trouve le bon fichier et l’affiche correctement. 
 
-Mon "bug" est la disparition du chocolat de l'armoire à friandise alors qu'il y avait une tablette complète une heure plus tôt.
-J'investigue et récolte un indice : mon fils a du chocolat sur le visage
-Hypothèse : mon fils a mangé le chocolat.
-Ici, le lien entre l'indice observé et l'hypothèse est assez évident.
-Votre hypothèse devrait vous indiquer une erreur probable dans les configurations. Allez à présent vérifier dans les fichiers de configuration si elle est correcte.
+<img width="882" height="605" alt="image" src="https://github.com/user-attachments/assets/a706141e-2b57-4933-bbf5-ad13e53823f6" />
+
+
 ## 4. Proposition de solution
-Une fois le problème identifié, il faut le corriger.
 
-Expliquez les changements effectués pour rétablir l'état attendu du système.
+On a donc modifié la configuration dans le fichier /etc/apache2/sites-available/www-woodytoys.lab.conf et on a remplacer DirectoryIndex home.html par DirectoryIndex index.html.
+La source du problème était donc bien dans la configuration et non le serveur ; cela était dû à une incohérence entre la configuration du virtual host et le contenu réel du répertoire du site. Après la correction, l'accès au site principal a été rétabli.
+
 Validez votre résolution :
 donnez les commandes à utiliser pour prouver que le bug est résolu.
 montrer une preuve (screenshot) que c'est bien le cas
