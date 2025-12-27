@@ -37,7 +37,7 @@ Ici , j'ai tenté de me connecté à www.woodytoys.lab avec: "links http://www.w
 
 Pourtant quand je me connecte avec "http://www.woodytoys.lab/index.html", ça fonctionne.
 
-Ensuite j'ouvre Wireshark à partir du directeur et je lance une capture. Je tente de faire un ping vers www.woodytoys.lab et je constate que tout marche bien, mais vers blog.woodytoys.lab le ping échoue.
+Ensuite j'ouvre Wireshark à partir du directeur et je lance une capture. Je tente de faire un ping vers blog.woodytoys.lab et je constate que tout marche bien, mais vers www.woodytoys.lab le ping échoue.
 
 <img width="1493" height="828" alt="image" src="https://github.com/user-attachments/assets/bbb6057c-b9e8-4fdb-9c21-e986dbaa5f2a" />
 
@@ -56,7 +56,6 @@ Outils utilisés :
 ### netstat -nltpu (pour voir quel port était utiliser par apache(80))
 ### nslookup
 
-<img width="1089" height="736" alt="Capture d’écran 2025-12-15 144057" src="https://github.com/user-attachments/assets/2c026dd4-f6ff-4eba-a2a2-e630057b1ac8" />
 <img width="833" height="242" alt="image" src="https://github.com/user-attachments/assets/bdfb745f-51dc-42ad-aae1-98f7f11866dd" />
 
 
@@ -73,6 +72,4 @@ Dans le fichier de configuration du virtual host : /etc/apache2/sites-available/
 On a donc modifié la configuration dans le fichier /etc/apache2/sites-available/www-woodytoys.lab.conf et on a remplacer DirectoryIndex home.html par DirectoryIndex index.html.
 La source du problème était donc bien dans la configuration et non le serveur ; cela était dû à une incohérence entre la configuration du virtual host et le contenu réel du répertoire du site. Après la correction, l'accès au site principal a été rétabli.
 
-Validez votre résolution :
-donnez les commandes à utiliser pour prouver que le bug est résolu.
-montrer une preuve (screenshot) que c'est bien le cas
+https://cdn.discordapp.com/attachments/1295635614233919529/1454498163971985430/image.png?ex=69514e79&is=694ffcf9&hm=f12876be6bc3f8bfa9f10a951acde26f4fbbddb0f3ced6633fe29f99d9b5be64&
