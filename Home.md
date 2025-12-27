@@ -72,4 +72,9 @@ Dans le fichier de configuration du virtual host : /etc/apache2/sites-available/
 On a donc modifié la configuration dans le fichier /etc/apache2/sites-available/www-woodytoys.lab.conf et on a remplacer DirectoryIndex home.html par DirectoryIndex index.html.
 La source du problème était donc bien dans la configuration et non le serveur ; cela était dû à une incohérence entre la configuration du virtual host et le contenu réel du répertoire du site. Après la correction, l'accès au site principal a été rétabli.
 
-https://cdn.discordapp.com/attachments/1295635614233919529/1454498163971985430/image.png?ex=69514e79&is=694ffcf9&hm=f12876be6bc3f8bfa9f10a951acde26f4fbbddb0f3ced6633fe29f99d9b5be64&
+<img width="851" height="847" alt="image" src="https://github.com/user-attachments/assets/c401e7a8-24e8-44aa-9e4d-225e10258fa8" />
+<img width="836" height="611" alt="image" src="https://github.com/user-attachments/assets/c5d20297-829e-4e23-885b-d1c03b20f1ff" />
+
+
+
+
