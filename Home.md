@@ -28,7 +28,7 @@ Une fois la configuration vérifiée et corrigée, Apache est démarré afin de 
 
 
 
-Via le directeur, ou l'atelier j'ai tenté de me connecté à http://blog.woodytoys.lab avec: "links  http://www.woodytoys.lab ". Le message bienvenue apparait, illustrer dans la photo ci-dessous.
+Via le directeur, ou l'atelier j'ai tenté de me connecté à http://blog.woodytoys.lab avec: "links  http://blog.woodytoys.lab ". Le message bienvenue apparait, illustrer dans la photo ci-dessous.
 <img width="835" height="590" alt="image" src="https://github.com/user-attachments/assets/f39f43a2-0e21-4134-96f4-1bad0a4e5f7d" />
 
 
@@ -44,9 +44,12 @@ Ensuite j'ouvre Wireshark à partir du directeur et je lance une capture. Je ten
 
  
 Voici un résumé des indices technique du problème:
-L’accès à http://www.woodytoys.lab retourne une erreur 404 Not Found. L’accès à http://www.woodytoys.lab/index.html fonctionne correctement. Le serveur Apache est actif. Le DNS et le réseau fonctionnent normalement. Le blog n’est pas affecté. en conclusion, ces éléments montrent donc que : le serveur fonctionne, le fichier existe, Apache cherche un mauvais fichier par défaut. Lors de l’analyse du contenu du répertoire du site : "/var/www/html/www" puis ls ,Un seul fichier est présent : index.html. Il n’existe aucun fichier home.html dans ce répertoire.
+
+L’accès à http://www.woodytoys.lab retourne une erreur 404 Not Found. L’accès à http://www.woodytoys.lab/index.html fonctionne correctement. Le serveur Apache est actif, le DNS et le réseau fonctionnent normalement, le blog n’est pas affecté.
+En conclusion, ces éléments montrent donc que : le serveur fonctionne, le fichier existe, Apache cherche un mauvais fichier par défaut. Lors de l’analyse du contenu du répertoire du site : "/var/www/html/www" puis ls ,Un seul fichier est présent : index.html. Il n’existe aucun fichier home.html dans ce répertoire.
 
 Outils utilisés :
+
 ### Wireshark 
 ### Ping
 ### Netstat
