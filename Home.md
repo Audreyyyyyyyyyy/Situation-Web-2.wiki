@@ -6,7 +6,7 @@ Usage des IAGs :Correction orthographique et reformulation.
 ## 1. Bug Report
 Le serveur gère deux virtual hosts : www.woodytoys.lab et blog.woodytoys.lab.
 L’accès au site principal www.woodytoys.lab présente un problème au niveau de la résolution de la page par défaut.
-L’URL http://www.woodytoys.lab ne s’affiche pas, ce qui indique une erreur côté serveur ou page introuvable. En revanche, l’URL http://www.woodytoys.lab/index.html est parfaitement fonctionnelle et affiche correctement la page d’accueil. 
+L’URL http://www.woodytoys.lab ne s’affiche pas, ce qui indique une erreur côté serveur ou une page introuvable. En revanche, l’URL http://www.woodytoys.lab/index.html est parfaitement fonctionnelle et affiche correctement la page d’accueil. 
 Le site blog.woodytoys.lab fonctionne parfaitement et ne montre aucun problème similaire.
 
 Le résultat attendu est normalement quand un utilisateur se connecte à http://www.woodytoys.lab, le serveur web devrait charger automatiquement la page index.html comme page par défaut, sans nécessiter de spécification dans l'URL.
@@ -23,7 +23,7 @@ On se place dans le répertoire contenant les fichiers de configuration d’Apac
 On affiche les fichiers et dossiers présents pour vérifier la structure de configuration d’Apache. => ls
 Un script de configuration corrective est lancé pour réparer ou modifier automatiquement certains réglages d’Apache. => ./repair-config.sh
 Suite à l'exécution du script, on recheck le contenu du dossier pour voir les nouveaux changements. => ls
-Une fois la configuration vérifiée et corrigée, Apache est démarré afin de rendre les virtuals hosts accessibles. =>  apache2ctl start
+Une fois la configuration vérifiée et corrigée, Apache est démarré afin de rendre les virtual hosts accessibles. =>  apache2ctl start
 <img width="1241" height="786" alt="Capture d’écran 2025-12-15 140459" src="https://github.com/user-attachments/assets/83a87e93-f684-4f29-8e5e-507261c1981d" />
 
 
@@ -46,7 +46,7 @@ Ensuite j'ouvre Wireshark à partir du directeur et je lance une capture. Je ten
 Voici un résumé des indices technique du problème:
 
 L’accès à http://www.woodytoys.lab retourne une erreur 404 Not Found. L’accès à http://www.woodytoys.lab/index.html fonctionne correctement. Le serveur Apache est actif, le DNS et le réseau fonctionnent normalement, le blog n’est pas affecté.
-En conclusion, ces éléments montrent donc que : le serveur fonctionne, le fichier existe, Apache cherche un mauvais fichier par défaut. Lors de l’analyse du contenu du répertoire du site : "/var/www/html/www" puis ls ,Un seul fichier est présent : index.html. Il n’existe aucun fichier home.html dans ce répertoire.
+En conclusion, ces éléments montrent donc que: le serveur fonctionne, le fichier existe, Apache cherche un mauvais fichier par défaut. Lors de l’analyse du contenu du répertoire du site: "/var/www/html/www" puis ls ,Un seul fichier est présent: index.html. Il n’existe aucun fichier home.html dans ce répertoire.
 
 Outils utilisés :
 
@@ -69,8 +69,8 @@ Dans le fichier de configuration du virtual host : /etc/apache2/sites-available/
 
 ## 4. Proposition de solution
 
-On a donc modifié la configuration dans le fichier /etc/apache2/sites-available/www-woodytoys.lab.conf et on a remplacer DirectoryIndex home.html par DirectoryIndex index.html.
-La source du problème était donc bien dans la configuration et non le serveur ; cela était dû à une incohérence entre la configuration du virtual host et le contenu réel du répertoire du site. Après la correction, l'accès au site principal a été rétabli.
+On a donc modifié la configuration dans le fichier /etc/apache2/sites-available/www-woodytoys.lab.conf et on a remplacé DirectoryIndex home.html par DirectoryIndex index.html.
+La source du problème était donc bien dans la configuration et non le serveur, cela était dû à une incohérence entre la configuration du virtual host et le contenu réel du répertoire du site. Après la correction, l'accès au site principal a été rétabli.
 
 <img width="851" height="847" alt="image" src="https://github.com/user-attachments/assets/c401e7a8-24e8-44aa-9e4d-225e10258fa8" />
 <img width="836" height="611" alt="image" src="https://github.com/user-attachments/assets/c5d20297-829e-4e23-885b-d1c03b20f1ff" />
