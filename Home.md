@@ -28,16 +28,16 @@ Une fois la configuration vérifiée et corrigée, Apache est démarré afin de 
 
 
 
-Via le directeur, ou l'atelier j'ai tenté de me connecté à http://blog.woodytoys.lab avec: "links  http://blog.woodytoys.lab ". Le message bienvenue apparait, illustrer dans la photo ci-dessous.
+Depuis le directeur ou l’atelier, on tente de se connecter à http://blog.woodytoys.lab avec: "links  http://blog.woodytoys.lab ". Le message bienvenue apparait, illustrer dans la photo ci-dessous.
 <img width="835" height="590" alt="image" src="https://github.com/user-attachments/assets/f39f43a2-0e21-4134-96f4-1bad0a4e5f7d" />
 
 
-Ici , j'ai tenté de me connecté à www.woodytoys.lab avec: "links http://www.woodytoys.lab". En haut, à droite est marqué 404 Not Found ; qui signifie qu'il y a un problème dans le chemin ou la configuration.
+Ici, on tente de se connecter à www.woodytoys.lab avec: "links http://www.woodytoys.lab". En haut, à droite est marqué 404 Not Found ; qui signifie qu'il y a un problème dans le chemin ou la configuration.
 <img width="829" height="592" alt="image" src="https://github.com/user-attachments/assets/2c7497c0-181d-4850-9d55-01f7f2118b89" />
 
-Pourtant quand je me connecte avec "http://www.woodytoys.lab/index.html", ça fonctionne.
+Pourtant quand on se connecte avec "http://www.woodytoys.lab/index.html", ça fonctionne.
 
-Ensuite j'ouvre Wireshark à partir du directeur et je lance une capture. Je tente de faire un ping vers blog.woodytoys.lab et je constate que tout marche bien, mais vers www.woodytoys.lab le ping échoue.
+Ensuite on ouvre Wireshark à partir du directeur et je lance une capture. On tente de faire un ping vers blog.woodytoys.lab et on constate que tout marche bien, mais vers www.woodytoys.lab le ping échoue.
 
 <img width="1493" height="828" alt="image" src="https://github.com/user-attachments/assets/bbb6057c-b9e8-4fdb-9c21-e986dbaa5f2a" />
 
