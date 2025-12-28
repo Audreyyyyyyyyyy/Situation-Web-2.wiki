@@ -1,6 +1,8 @@
 # <Troubleshooting Situation-Web-2>
 Auteur(s) :Audrey Ravalison
+
 Date :23/12/25
+
 Usage des IAGs :Correction orthographique et reformulation.
 
 ## 1. Bug Report
